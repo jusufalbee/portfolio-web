@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shalahuddien Yusuf Al Ayyubi · Portfolio</title>
+<meta name="claude:search" content="An interactive personal portfolio styled as a factory assembly line. Scrolling moves a product along a conveyor belt past stations where robot arms assemble it, and each station shows an industrial control panel with education, experience, leadership, projects, awards, skills and contact details. Looks like an illustrated factory floor with hazard stripes, hanging lamps and robot arms.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, playful-engineer, like a factory tour guide.
+   IDEA: an assembly line; scrolling runs the conveyor, every station is a chapter.
+   PICTURE: robot arms building a unit that gains a part at every station.
+   COLOUR and TYPE: concrete wall, Universal-Robots blue, hazard yellow; Big Shoulders signage + Barlow.
+   LAYOUT: sticky stage; scene left, HMI control panel right; stacks on phones. */
+:root{color-scheme:light dark;--wall:light-dark(#d3d9de,#111820);--wall2:light-dark(#c2cad1,#0c1217);--glass:light-dark(#eef6fa,#1b2a35);--floor:light-dark(#a3adb4,#1b232a);--steel:light-dark(#56636c,#3b4852);--ink:light-dark(#121a21,#e7eef2);--ink2:light-dark(#2b3640,#c9d4da);--ur:light-dark(#8cc3e4,#6aaed6);--ur2:light-dark(#d9e7ef,#9cb8c9);--hz:#ffc21a;--scr:#0e1820;--bt:clamp(130px,24vh,210px);--px:30%}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.sign,.brand{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+button,a.btn{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--hz);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#track{height:calc(8 * 115vh)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(var(--wall) 60%,var(--wall2))}
+.hud{position:absolute;inset:0 0 auto;height:58px;z-index:20;display:flex;align-items:center;gap:16px;padding:0 max(3vw,14px);background:color-mix(in srgb,var(--wall) 82%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.brand{font-size:22px;font-weight:800;white-space:nowrap}.brand i{display:inline-block;width:12px;height:12px;background:var(--hz);border:2px solid var(--ink);border-radius:2px;margin-right:8px;vertical-align:1px}
+.pips{display:flex;gap:4px;flex:1;justify-content:center}
+.pips button{min-height:36px;padding:0 10px;border:0;border-radius:6px;font-size:14px;color:var(--ink2)}
+.pips button.on{background:var(--ink);color:var(--wall)}
+.read{font-size:13px;color:var(--ink2);text-align:right;white-space:nowrap;line-height:1.3}.read b{color:var(--ink);font-weight:600}
+.rail{position:absolute;left:0;right:0;top:58px;height:4px;z-index:20;background:color-mix(in srgb,var(--ink) 12%,transparent)}.rail i{display:block;height:100%;width:0;background:var(--hz)}
+.wins{position:absolute;top:96px;left:0;height:30%;width:600vw;opacity:.9;background:repeating-linear-gradient(90deg,transparent 0 10px,var(--glass) 10px 74px,var(--wall) 74px 80px,var(--glass) 80px 144px,transparent 144px 300px),linear-gradient(transparent 48%,var(--wall) 48% 52%,transparent 52%);-webkit-mask:linear-gradient(#000,#000);will-change:transform}
+.world{position:absolute;inset:0;width:800vw;will-change:transform}
+.beam{position:absolute;top:70px;left:0;right:0;height:16px;background:var(--steel);border-bottom:4px solid var(--hz)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:calc(var(--bt) - 78px);background:linear-gradient(#0002,transparent 40%),repeating-linear-gradient(90deg,transparent 0 238px,#0000001a 238px 240px),var(--floor);border-top:8px solid transparent;border-image:repeating-linear-gradient(-45deg,var(--hz) 0 12px,#1b1b1b 12px 24px) 8}
+.frame{position:absolute;left:0;right:0;bottom:calc(var(--bt) - 60px);height:44px;z-index:3;background:radial-gradient(circle at 23px 22px,var(--ur2) 0 4px,var(--steel) 5px 15px,#1f272d 16px 18px,transparent 19px) 0 0/46px 44px,linear-gradient(var(--steel),#2f3a42)}
+.legs{position:absolute;left:0;right:0;bottom:calc(var(--bt) - 86px);height:28px;z-index:3;background:repeating-linear-gradient(90deg,transparent 0 160px,#2f3a42 160px 174px)}
+.belt{position:absolute;left:0;right:0;bottom:calc(var(--bt) - 18px);height:18px;z-index:5;background:repeating-linear-gradient(90deg,#20262b 0 30px,#2a3137 30px 32px);border-top:3px solid #3d464d}
+.st{position:absolute;top:0;bottom:0;width:100vw}
+.pillar{position:absolute;left:0;top:86px;bottom:calc(var(--bt) - 78px);width:22px;background:linear-gradient(90deg,#2f3a42,var(--steel) 40%,#2f3a42)}
+.sign{position:absolute;left:30px;top:42%;padding:6px 12px;font-size:17px;font-weight:600;background:var(--hz);color:#151515;border-radius:3px;box-shadow:0 3px 0 #0003;white-space:nowrap}
+.lamp{position:absolute;left:var(--px);top:86px;width:0}
+.lamp::before{content:"";position:absolute;left:-2px;width:4px;height:34px;background:var(--steel)}
+.lamp b{position:absolute;top:34px;left:-34px;width:68px;height:24px;background:var(--steel);border-radius:34px 34px 4px 4px}
+.lamp s{position:absolute;top:56px;left:-150px;width:300px;height:calc(100vh - var(--bt) - 150px);background:linear-gradient(#fff8d6aa,transparent);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);opacity:.2;transition:opacity .6s}
+.st.on .lamp s{opacity:.75}
+.rob{position:absolute;bottom:calc(var(--bt) - 62px);left:calc(var(--px) - 250px);width:260px;height:300px;z-index:2}
+.rob.r{left:calc(var(--px) - 10px);transform:scaleX(-1);display:none}
+.j1,.j2,.j3{animation-play-state:paused!important}
+.on .j1,.on .j2,.on .j3,.on .spark{animation-play-state:running!important}
+.j1{animation:a1 2.8s ease-in-out var(--d) infinite}.j2{animation:a2 2.8s ease-in-out var(--d) infinite}.j3{animation:a3 2.8s ease-in-out var(--d) infinite}
+.spark{opacity:0;animation:sp 2.8s steps(1) var(--d) infinite paused}
+@keyframes a1{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(12deg)}}
+@keyframes a2{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+@keyframes a3{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-26deg)}}
+@keyframes sp{0%,40%{opacity:0}44%{opacity:1}48%{opacity:.2}52%{opacity:1}58%{opacity:.4}62%,100%{opacity:0}}
+.wave .j1{animation-name:w1}.wave .j2{animation-name:w2}.wave .j3{animation-name:w3}
+@keyframes w1{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(2deg)}}
+@keyframes w2{0%,100%{transform:rotate(-50deg)}50%{transform:rotate(-28deg)}}
+@keyframes w3{0%,100%{transform:rotate(30deg)}50%{transform:rotate(-10deg)}}
+@media(min-width:1280px){.rob.r{display:block}}
+</style>
+<div id="track"><div class="stage" id="stage">
+<header class="hud">
+ <nav class="pips" id="pips" aria-label="Stations"></nav>
+ <div class="read"><b id="rdSt">Intake</b><br>Installing: <span id="rdPart">pallet</span> · <span id="rdSpd">0.00</span> m/s</div>
+</header>
+<div class="rail"><i id="bar"></i></div>
+<div class="wins" id="wins"></div>
+<div class="world" id="world">
+ <div class="beam"></div><div class="floor"></div><div class="legs"></div><div class="frame"></div>
+<style>
+.slot{position:absolute;z-index:6;top:84px;right:max(4vw,18px);width:min(600px,42vw);bottom:calc(var(--bt) + 22px);display:flex;flex-direction:column;justify-content:center;will-change:opacity,transform}
+.hero{padding:8px 4px}
+.hero h1{font-size:clamp(44px,6vw,80px);font-weight:800}
+.hero .k{font-weight:600;color:var(--ink2);margin:0 0 10px}
+.hero p.lead{font-size:18px;max-width:34em;margin:16px 0 22px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}.cta .pri{background:var(--hz);border-color:var(--hz);color:#151515}
+.hint{margin:20px 0 0;font-size:14px;color:var(--ink2)}.hint::after{content:" ↓";display:inline-block;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.hmi{background:var(--scr);color:#e4eef3;border:3px solid #2b3a45;border-radius:12px;box-shadow:0 18px 40px -18px #000a,inset 0 0 0 1px #ffffff10;max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+.hmi>header{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#16242e;font-size:14px;color:#a9bcc7;border-bottom:1px solid #2b3a45}
+.hmi>header span{margin-left:auto;color:#7fe0a5}
+.led{width:10px;height:10px;border-radius:50%;background:var(--hz);box-shadow:0 0 8px var(--hz)}
+.bd{padding:18px 20px 20px;overflow:auto;overscroll-behavior:contain}
+.bd h2{font-size:clamp(28px,3vw,40px);font-weight:800;color:#fff}
+.bd .k{margin:0 0 6px;color:var(--hz);font-weight:600;font-size:15px}
+.bd .loc{margin:4px 0 12px;color:#9fb3bf;font-size:15px}
+.bd ul{margin:10px 0 0;padding-left:18px}.bd li{margin:6px 0}.bd li::marker{color:var(--ur)}
+.bd ul.chips,.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{margin:0;padding:4px 10px;border:1px solid #39505e;border-radius:999px;font-size:14px;background:#13212b}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:14px}
+.stats div{background:#13212b;border:1px solid #2b3a45;border-radius:8px;padding:10px 12px}
+.stats b{display:block;font:800 28px "Big Shoulders Display",sans-serif;color:var(--hz);white-space:nowrap}.stats span{font-size:13px;color:#a9bcc7;line-height:1.3;display:block}
+.aw{display:grid;gap:10px;margin-top:12px}.aw div{border-left:3px solid var(--hz);padding:2px 0 2px 12px}.aw strong{color:#fff}.aw small{display:block;color:#9fb3bf;font-size:14px}
+.grp{margin-top:12px}.grp h3{margin:0;font-size:14px;font-weight:600;color:#9fb3bf}
+.hmi .cta button,.hmi .cta a{border-color:#e4eef3;color:#e4eef3}.hmi .cta .pri{color:#151515;border-color:var(--hz)}
+@media(max-width:760px){
+ :root{--px:50%;--bt:clamp(118px,20vh,170px)}
+ .slot{top:72px;left:12px;right:12px;width:auto;bottom:calc(var(--bt) + 150px);justify-content:flex-start}
+ .rob{transform:scale(.55);transform-origin:bottom center;left:calc(var(--px) - 200px)}
+ .pips button span{display:none}.pips{gap:2px}.pips button{padding:0 8px}
+ .read{display:none}.sign{display:none}.hero p.lead{font-size:16px;margin:10px 0 14px}.hero h1{font-size:clamp(36px,10vw,52px)}
+ .bd{padding:14px 16px}
+}
+@media(max-height:620px) and (min-width:761px){.rob{transform:scale(.75);transform-origin:bottom center}}
+</style>
+ <section class="st" style="left:0"><div class="slot"><div class="hero">
+  <p class="k">Industrial Engineering · University of Toronto</p>
+  <h1>Shalahuddien Yusuf Al Ayyubi</h1>
+  <p class="lead">I love optimizing systems and processes where waste (muda (無駄)) could be found through the use of lean six sigma tools, optimization algorithms, and data analytics 📊.</p>
+  <div class="cta"><button class="pri" data-go="1">Start the line</button></div>
+  <p class="hint">Scroll to run the conveyor</p>
+ </div></div></section>
+
+ <section class="st" style="left:100vw"><div class="slot"><article class="hmi"><header><i class="led"></i>Station 1 · Education<span>Running</span></header><div class="bd">
+  <p class="k">BASc Industrial Engineering · Sep 2025 – present</p>
+  <h2>University of Toronto</h2><p class="loc">Toronto, Canada</p>
+  <ul><li>Awarded a merit-based full-ride scholarship worth about C$400,000.</li></ul>
+  <div class="grp"><h3>Relevant coursework</h3><ul class="chips"><li>Operations Research</li><li>Probability Theory</li><li>Object-oriented Programming</li><li>Physics I</li><li>Physics II</li><li>Materials Science</li><li>Calculus I</li><li>Calculus II</li><li>Linear Algebra</li></ul></div>
+ </div></article></div></section>
+
+ <section class="st" style="left:200vw"><div class="slot"><article class="hmi"><header><i class="led"></i>Station 2 · Experience<span>Running</span></header><div class="bd">
+  <p class="k">Manufacturing Engineer Intern · Jul – Aug 2024</p>
+  <h2>PT Handal Yesindo Sejahtera</h2><p class="loc">Surabaya, Indonesia</p>
+  <ul><li>Assembled a SCADA panel, programmed the PLC and did the electrical wiring connecting multiple sensor modules and robots to a human-machine interface control system.</li>
+  <li>Earned certification on several programming tracks for Universal Robots (UR) industrial robots.</li></ul>
+  <div class="stats"><div><b>90.93</b><span>Internship performance grade</span></div><div><b>PLC · SCADA</b><span>Controls, wiring and HMI integration</span></div></div>
+  <div class="grp"><h3>On the floor</h3><div class="gal">
+   <button data-img="img/exp-1.jpg" data-cap="SCADA factory system panel"><img src="img/exp-1.jpg" alt="SCADA factory system training panel" loading="lazy"></button>
+   <button data-img="img/exp-2.jpg" data-cap="Universal Robots arm with gripper"><img src="img/exp-2.jpg" alt="Universal Robots arm with a gripper" loading="lazy"></button>
+   <button data-img="img/exp-3.jpg" data-cap="Wiring the PLC"><img src="img/exp-3.jpg" alt="Hands wiring a PLC module" loading="lazy"></button>
+   <button data-img="img/exp-4.jpg" data-cap="PLC input wiring diagram"><img src="img/exp-4.jpg" alt="Projected PLC input wiring diagram" loading="lazy"></button>
+   <button data-img="img/exp-5.jpg" data-cap="Programming on the UR teach pendant"><img src="img/exp-5.jpg" alt="Programming a Universal Robots teach pendant" loading="lazy"></button>
+   <button data-img="img/exp-6.jpg" data-cap="The intern crew"><img src="img/exp-6.jpg" alt="Group photo of the interns" loading="lazy"></button>
+  </div></div>
+ </div></article></div></section>
+
+ <section class="st" style="left:300vw"><div class="slot"><article class="hmi"><header><i class="led"></i>Station 3 · Leadership<span>Running</span></header><div class="bd">
+  <p class="k">Vice President of Operations · Sep 2026 – present</p>
+  <h2>Institute of Industrial and Systems Engineers (IISE)</h2><p class="loc">University of Toronto chapter · Toronto, Canada</p>
+  <ul><li>Direct a 6-person operations team running chapter events end to end.</li><li>Own scheduling, venue and room allocation, and supply-chain tracking so events run without a hitch.</li></ul>
+ </div></article></div></section>
+
+ <section class="st" style="left:400vw"><div class="slot"><article class="hmi"><header><i class="led"></i>Station 4 · Projects<span>Running</span></header><div class="bd">
+  <p class="k">Optimization Project (Operations Research Course)</p>
+  <h2>AI infrastructure and GPU capacity optimization</h2>
+  <ul class="chips"><li>AMPL</li><li>Gurobi</li><li>SQL</li><li>Excel</li></ul>
+  <div class="stats"><div><b>$27.02M</b><span>Monthly profit at the optimum</span></div><div><b>4,000+</b><span>GPU accelerators allocated</span></div><div><b>58 · 30</b><span>Decision variables · constraints</span></div></div>
+  <ul><li>Built a deterministic linear program in AMPL (Gurobi) to allocate GPUs monthly across several Canadian data centres.</li>
+  <li>Pulled and aggregated operational, contract and demand tables with SQL, then forecast January 2027 service demand.</li>
+  <li>Ran shadow-price and scenario sensitivity analysis on GPU leasing, power-grid emergencies and carbon-credit offsets, finding a profit expansion opportunity.</li></ul>
+  <div class="cta" style="margin-top:16px"><a class="btn pri" href="files/GPU-Capacity-Optimization-Report.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a></div>
+ </div></article></div></section>
+
+ <section class="st" style="left:500vw"><div class="slot"><article class="hmi"><header><i class="led"></i>Station 5 · Awards<span>Running</span></header><div class="bd">
+  <p class="k">Competitions</p><h2>Awards and recognition</h2>
+  <div class="aw">
+   <div><strong>Bronze Medalist</strong> · International Youth Business Competition<small>Jakarta, 2024 · Pitched Jejaring, an AI-based digital business card and networking app with personalized connections.</small></div>
+   <div><strong>National Semifinalist, top 5%</strong> · Manifest Business Case Competition ITS<small>Jakarta, 2024 · Product deployment and market penetration strategy for Grab.</small></div>
+   <div><strong>Regional Finalist</strong> · LPDP Business Plan Competition<small>Jakarta, 2023 · Pitched Nahwoose, an AI writing assistant for Arabic.</small></div>
+  </div>
+ </div></article></div></section>
+
+ <section class="st" style="left:600vw"><div class="slot"><article class="hmi"><header><i class="led"></i>Station 6 · Skills<span>Running</span></header><div class="bd">
+  <p class="k">Toolbox</p><h2>Skills and certifications</h2>
+  <div class="grp"><h3>Certifications</h3><ul class="chips"><li>Lean Six Sigma Green Belt (IISE)</li><li>Data Analysis with SQL, Tableau, Power BI, Excel (Udemy)</li><li>PLC Programming (Udemy)</li><li>Intro to Strategy Consulting (BCG)</li><li>Universal Robots Programming (UR)</li></ul></div>
+  <div class="grp"><h3>Tech and AI</h3><ul class="chips"><li>Python</li><li>SQL</li><li>Java</li><li>C++</li><li>AMPL · Gurobi</li><li>Claude Code</li><li>ChatGPT Codex</li><li>Emergent</li><li>Perplexity</li></ul></div>
+  <div class="grp"><h3>Tools</h3><ul class="chips"><li>Autodesk Fusion 3D</li><li>Power BI</li><li>Excel</li><li>Word</li><li>Figma (UI/UX)</li><li>Canva</li><li>PLC · SCADA</li></ul></div>
+  <div class="grp"><h3>Professional</h3><ul class="chips"><li>Leadership</li><li>Public speaking</li><li>Deck crafting and pitching</li><li>Project management</li></ul></div>
+ </div></article></div></section>
+
+ <section class="st" style="left:700vw"><div class="slot"><article class="hmi"><header><i class="led"></i>Station 7 · Final inspection<span>QC passed</span></header><div class="bd">
+  <p class="k">Ready to ship · Summer 2027</p><h2>Let's build something together</h2>
+  <p>The unit has cleared every station. If you're building a team for Summer 2027 in industrial, manufacturing, operations or data work, I'd love to hear from you.</p>
+  
+  <div class="cta" style="margin-top:16px"><a class="btn pri" href="files/Shalahuddien-Yusuf-Al-Ayyubi-CV.pdf" target="_blank" rel="noopener">See My Resume!</a><button id="copy">Mail Me!</button><a class="btn" href="https://www.linkedin.com/in/jusufalbee/" target="_blank" rel="noopener">LinkedIn</a></div>
+ </div></article></div></section>
+</div>
+<style>
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:8px;padding-bottom:6px}
+.gal button{flex:none;padding:0;border:1px solid #39505e;border-radius:8px;overflow:hidden;scroll-snap-align:start;height:112px;min-height:0;background:#13212b}
+.gal img{display:block;height:100%;width:auto}
+.lb{position:fixed;inset:0;z-index:50;background:#000c;display:none;place-items:center;padding:24px}.lb.open{display:grid}
+.lb figure{margin:0;max-width:min(92vw,900px);text-align:center;color:#fff}.lb img{max-width:100%;max-height:78vh;border-radius:10px}
+.lb figcaption{margin-top:10px}.lb button{position:absolute;top:16px;right:16px;color:#fff;border-color:#fff}
+.prod{position:absolute;z-index:8;left:var(--px);bottom:var(--bt);width:220px;height:150px;transform:translateX(-50%);filter:drop-shadow(0 6px 4px #0004)}
+.prod.jig{animation:jig .35s ease-out}
+@keyframes jig{40%{transform:translateX(-50%) translateY(-3px)}}
+.pt{transition:transform .55s cubic-bezier(.3,1.4,.5,1),opacity .35s}.pt.off{opacity:0;transform:translateY(-70px)}
+.beacon{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.35}}
+@media(max-width:760px){.prod{transform:translateX(-50%) scale(.8);transform-origin:bottom center}}
+</style>
+<svg class="prod" id="prod" viewBox="0 0 220 150" aria-hidden="true">
+ <g class="pt" data-i="0"><rect x="10" y="132" width="200" height="7" fill="#b98a55"/><rect x="10" y="143" width="200" height="5" fill="#9c6f3f"/><rect x="16" y="139" width="18" height="6" fill="#8a5f34"/><rect x="101" y="139" width="18" height="6" fill="#8a5f34"/><rect x="186" y="139" width="18" height="6" fill="#8a5f34"/></g>
+ <g class="pt" data-i="1"><rect x="22" y="120" width="176" height="12" rx="2" fill="var(--steel)"/><circle cx="32" cy="126" r="2.5" fill="var(--ur2)"/><circle cx="188" cy="126" r="2.5" fill="var(--ur2)"/></g>
+ <g class="pt" data-i="2"><rect x="36" y="62" width="148" height="58" rx="6" fill="var(--ur)"/><rect x="36" y="62" width="148" height="10" rx="5" fill="#fff" opacity=".35"/><path d="M180 78c14 0 14 30 0 34" stroke="var(--hz)" stroke-width="3" fill="none"/><path d="M178 86c10 0 10 18 0 20" stroke="#e5484d" stroke-width="3" fill="none"/></g>
+ <g class="pt" data-i="3"><rect x="48" y="74" width="62" height="36" rx="3" fill="var(--scr)"/><path d="M54 98l10-8 8 5 10-12 10 9 10-6" stroke="#5fd0f0" stroke-width="2" fill="none"/><circle cx="126" cy="90" r="5" fill="#e5484d"/><circle cx="142" cy="90" r="5" fill="#34c274"/><rect x="120" y="100" width="28" height="5" rx="2" fill="var(--steel)"/></g>
+ <g class="pt" data-i="4"><rect x="70" y="44" width="84" height="18" rx="2" fill="#1d2b35"/><rect x="98" y="47" width="28" height="12" fill="var(--hz)"/><path d="M76 44v-5M86 44v-5M138 44v-5M148 44v-5" stroke="#7d8a93" stroke-width="2"/></g>
+ <g class="pt" data-i="5"><path d="M160 76l-5 16h20l-5-16z" fill="#e5484d"/><circle cx="165" cy="98" r="11" fill="#c98a4b" stroke="#8d5a2b" stroke-width="2"/><path d="M165 92l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z" fill="#f3d2a6"/></g>
+ <g class="pt" data-i="6"><rect x="54" y="18" width="5" height="44" fill="var(--steel)"/><rect x="48" y="30" width="18" height="4" fill="var(--steel)"/><circle class="beacon" cx="56.5" cy="14" r="7" fill="#34d27a"/></g>
+ <g class="pt" data-i="7"><rect x="118" y="64" width="58" height="22" rx="2" fill="#fff"/><path d="M124 69v12M127 69v12M131 69v12M133 69v12M137 69v12M141 69v12M143 69v12M148 69v12" stroke="#151515" stroke-width="1.5"/><text x="153" y="80" font-family="Barlow" font-size="9" font-weight="600" fill="#151515">QC ✓</text></g>
+</svg>
+<div class="belt"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><button id="lbx">Close</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure></div>
+</div></div>
+<script>
+{
+const N=8,names=['Intake','Education','Experience','Leadership','Projects','Awards','Skills','Shipping'];
+const parts=['pallet','base plate','chassis and wiring','control panel','compute module','bronze badge','sensor mast','QC tag and label'];
+const world=document.getElementById('world'),wins=document.getElementById('wins'),bar=document.getElementById('bar');
+const sts=[...world.querySelectorAll('.st')],slots=sts.map(s=>s.querySelector('.slot'));
+const pts=[...document.querySelectorAll('#prod .pt')],prod=document.getElementById('prod');
+const robot=(c,d)=>`<svg class="rob ${c}" viewBox="0 0 260 300" aria-hidden="true" style="--d:${d}s"><ellipse cx="80" cy="294" rx="70" ry="6" fill="#000" opacity=".2"/><rect x="40" y="250" width="80" height="44" rx="6" fill="var(--steel)"/><rect x="40" y="250" width="80" height="8" fill="var(--hz)"/><path d="M50 250l10-24h40l10 24z" fill="var(--ur2)"/><g class="j1" style="transform-origin:80px 222px"><rect x="66" y="118" width="28" height="108" rx="12" fill="var(--ur)"/><rect x="66" y="118" width="9" height="108" rx="4" fill="#fff" opacity=".35"/><circle cx="80" cy="222" r="17" fill="var(--steel)"/><circle cx="80" cy="222" r="7" fill="var(--ur2)"/><g class="j2" style="transform-origin:80px 122px"><rect x="76" y="109" width="128" height="26" rx="12" fill="var(--ur)"/><rect x="76" y="109" width="128" height="8" rx="4" fill="#fff" opacity=".35"/><circle cx="80" cy="122" r="16" fill="var(--steel)"/><circle cx="80" cy="122" r="6" fill="var(--ur2)"/><g class="j3" style="transform-origin:200px 122px"><circle cx="200" cy="122" r="13" fill="var(--steel)"/><rect x="192" y="130" width="16" height="30" rx="3" fill="var(--steel)"/><path d="M188 160h24v8h-5v14h-4v-14h-6v14h-4v-14h-5z" fill="var(--ink2)"/><g class="spark"><circle cx="200" cy="188" r="5" fill="#fff6c2"/><path d="M200 188l-14-6M200 188l12-10M200 188l16 4M200 188l-8 12" stroke="var(--hz)" stroke-width="2"/></g></g></g></g></svg>`;
+sts.forEach((s,i)=>{s.insertAdjacentHTML('afterbegin',`<div class="pillar"></div>${i?`<div class="sign">Station ${i} · ${names[i]}</div>`:''}<div class="lamp"><b></b><s></s></div>${robot(i?'':'wave',(i*.37)%1.4)}${robot('r',(i*.37+1.4)%2.8)}`)});
+document.getElementById('pips').innerHTML=names.map((n,i)=>`<button data-go="${i}" aria-label="${n}"><span>${n}</span>${''}</button>`).join('');
+document.querySelectorAll('#pips button').forEach((b,i)=>{if(innerWidth<=760)b.textContent=i});
+const pips=[...document.querySelectorAll('#pips button')];
+const maxS=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(i){i=Math.max(0,Math.min(N-1,i));scrollTo({top:i/(N-1)*maxS(),behavior:reduce?'auto':'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go);const g=e.target.closest('[data-img]');if(g){lbi.src=g.dataset.img;lbi.alt=g.dataset.cap;lbc.textContent=g.dataset.cap;lb.classList.add('open');lbx.focus()}});
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc'),lbx=document.getElementById('lbx');
+const closeLb=()=>lb.classList.remove('open');lbx.onclick=closeLb;lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(act+1);if(e.key==='ArrowLeft')go(act-1)});
+document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('al.ayyubi@mail.utoronto.ca');e.target.textContent='Email copied'}catch(_){e.target.textContent='al.ayyubi@mail.utoronto.ca'}});
+function target(){const raw=scrollY/maxS()*(N-1),s=Math.min(N-2,Math.floor(raw)),f=raw-s,t=Math.min(1,Math.max(0,(f-.3)/.4));return Math.min(N-1,s+t*t*(3-2*t))}
+let pos=target(),act=-1,spd=0;
+function setAct(a){act=a;sts.forEach((s,i)=>s.classList.toggle('on',i===a));pips.forEach((p,i)=>p.classList.toggle('on',i===a));
+ pts.forEach((p,i)=>p.classList.toggle('off',i>a));document.getElementById('rdSt').textContent=a?`Station ${a} · ${names[a]}`:'Intake';
+ document.getElementById('rdPart').textContent=parts[a];prod.classList.remove('jig');void prod.getBBox();prod.classList.add('jig')}
+function frame(){const t=target(),prev=pos;pos+=reduce?(t-pos):(t-pos)*.12;if(Math.abs(t-pos)<1e-4)pos=t;
+ const W=innerWidth;world.style.transform=`translate3d(${-pos*W}px,0,0)`;wins.style.transform=`translate3d(${-pos*W*.35}px,0,0)`;
+ bar.style.width=(pos/(N-1)*100)+'%';
+ slots.forEach((s,i)=>{const d=pos-i,o=Math.max(0,1-Math.abs(d)*1.8);s.style.opacity=o;s.style.transform=`translateY(${Math.abs(d)*30}px)`;s.style.visibility=o<.02?'hidden':'visible'});
+ const a=Math.round(pos);if(a!==act)setAct(a);
+ spd+=((Math.abs(pos-prev)*60*2.4)-spd)*.1;document.getElementById('rdSpd').textContent=spd.toFixed(2);
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
