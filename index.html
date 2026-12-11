@@ -150,11 +150,18 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--hz);outline-offset:
  <section class="st" style="left:400vw"><div class="slot"><article class="hmi"><header><i class="led"></i>Station 4 · Projects<span>Running</span></header><div class="bd">
   <p class="k">Optimization Project (Operations Research Course)</p>
   <h2>AI infrastructure and GPU capacity optimization</h2>
-  <ul class="chips"><li>AMPL</li><li>Gurobi</li><li>SQL</li><li>Excel</li></ul>
+  <ul class="chips"><li>AMPL</li><li>Gurobi</li><li>SQL</li><li>Python</li><li>Power BI</li><li>Excel</li></ul>
   <div class="stats"><div><b>$27.02M</b><span>Monthly profit at the optimum</span></div><div><b>4,000+</b><span>GPU accelerators allocated</span></div><div><b>58 · 30</b><span>Decision variables · constraints</span></div></div>
   <ul><li>Built a deterministic linear program in AMPL (Gurobi) to allocate GPUs monthly across several Canadian data centres.</li>
   <li>Pulled and aggregated operational, contract and demand tables with SQL, then forecast January 2027 service demand.</li>
-  <li>Ran shadow-price and scenario sensitivity analysis on GPU leasing, power-grid emergencies and carbon-credit offsets, finding a profit expansion opportunity.</li></ul>
+  <li>Ran shadow-price and scenario sensitivity analysis on GPU leasing, power-grid emergencies and carbon-credit offsets, finding a profit expansion opportunity.</li>
+  <li>Rebuilt the pipeline in Python (SQL views into an open-source LP solver) and matched the Gurobi profit on all four scenarios.</li></ul>
+  <div class="bi"><h3><i>BI</i>Power BI dashboard</h3>
+   <p>Dashboard on the optimizer output, with a scenario slicer to compare the base case, leasing B200 GPUs, a Toronto power cut and carbon credits. Shown: base case. Tap to enlarge.</p>
+   <div class="gal">
+    <button data-img="img/bi-1.png" data-cap="Optimal plan: profit, service fulfillment, GPU utilization, site power and carbon use, shadow prices"><img src="img/bi-1.png" alt="Power BI dashboard page 1: optimal plan for January 2027" loading="lazy"></button>
+   </div>
+  </div>
   <div class="cta" style="margin-top:16px"><a class="btn pri" href="files/GPU-Capacity-Optimization-Report.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a></div>
  </div></article></div></section>
 
@@ -186,6 +193,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--hz);outline-offset:
 .gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:8px;padding-bottom:6px}
 .gal button{flex:none;padding:0;border:1px solid #39505e;border-radius:8px;overflow:hidden;scroll-snap-align:start;height:112px;min-height:0;background:#13212b}
 .gal img{display:block;height:100%;width:auto}
+.bi{margin-top:16px;padding:12px 14px 14px;border:2px solid var(--hz);border-radius:10px;background:#13212b}
+.bi h3{margin:0 0 4px;font-size:15px;font-weight:600;color:var(--hz)}
+.bi h3 i{font-style:normal;display:inline-block;margin-right:8px;padding:1px 8px;border-radius:999px;background:var(--hz);color:#151515;font-size:12px;font-weight:600;vertical-align:1px}
+.bi p{margin:0;font-size:14px;color:#c4d3db}
+.bi .gal{margin-top:10px}.bi .gal button{height:auto;width:100%;border-color:var(--hz)}.bi .gal img{width:100%;height:auto}
 .lb{position:fixed;inset:0;z-index:50;background:#000c;display:none;place-items:center;padding:24px}.lb.open{display:grid}
 .lb figure{margin:0;max-width:min(92vw,900px);text-align:center;color:#fff}.lb img{max-width:100%;max-height:78vh;border-radius:10px}
 .lb figcaption{margin-top:10px}.lb button{position:absolute;top:16px;right:16px;color:#fff;border-color:#fff}
